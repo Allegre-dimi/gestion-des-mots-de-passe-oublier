@@ -1,0 +1,40 @@
+{% extends "accounts/base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <h3 class="text-center mb-4">Se connecter</h3>
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Champ Username -->
+            <div class="mb-3">
+                {{ form.username.label_tag }}
+                {{ form.username|add_class:"form-control w-100" }}
+            </div>
+             
+            <!-- Champ Password -->
+            <div class="mb-3">
+                {{ form.password.label_tag }}
+                {{ form.password|add_class:"form-control w-100" }}
+            </div>
+
+            <!-- Bouton -->
+            <button type="submit" class="btn btn-primary w-100">Connexion</button>
+        </form>
+
+        <!-- Lien mot de passe oublié -->
+        <p class="text-center mt-3">
+            <a href="{% url 'password_reset' %}">Mot de passe oublié ?</a>
+        </p>
+
+        <!-- Lien inscription -->
+        <p class="text-center mt-2">
+            Pas de compte ? <a href="{% url 'signup' %}">S’inscrire</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
